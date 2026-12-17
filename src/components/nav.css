@@ -1,0 +1,128 @@
+.site-header {
+  color: var(--pine);
+  background: white;
+  box-shadow: 0 5px 20px rgb(0 44 19 / 5%);
+}
+
+.navbar {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  max-width: var(--page-width);
+  min-height: clamp(5rem, 8.75vw, 8.75rem);
+  margin-inline: auto;
+  padding: 0 min(2.9vw, 2.9rem) .3em min(3.5vw, 3.5rem);
+  font-family: var(--heading-font);
+  font-size: clamp(.875rem, 1.4vw, 1.375rem);
+  font-weight: 800;
+  letter-spacing: -.025em;
+}
+
+.navbar .brand-logo {
+  width: 18.7%;
+  margin-right: 5.5%;
+}
+
+.navbar-links {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75em;
+  padding-bottom: .23em;
+  white-space: nowrap;
+}
+
+.navbar-links a {
+  position: relative;
+  padding-block: .45em;
+}
+
+.navbar-links a[aria-current]::after,
+.navbar-links a:hover::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: .17em;
+  border-radius: 1em;
+  background: var(--lime);
+}
+
+.navbar-upcoming,
+.navbar-enquire {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .55em;
+}
+
+.navbar-upcoming em {
+  padding: .45em .95em;
+  border-radius: 2em;
+  background: #d9ff9b;
+  font-family: "Trebuchet MS", sans-serif;
+  font-size: max(.7rem, .6em);
+  font-weight: 700;
+  letter-spacing: normal;
+}
+
+.navbar .navbar-enquire {
+  min-width: 8.2em;
+  min-height: 2.45em;
+  margin-left: 4.4%;
+  border-radius: 2em;
+  background: var(--pine);
+  color: white;
+  font-size: .98em;
+  font-weight: 700;
+  letter-spacing: -.012em;
+}
+
+.navbar-enquire svg {
+  width: 1.15em;
+  color: #edffb5;
+}
+
+.navbar-enquire:hover {
+  background: #09542b;
+}
+
+.navbar .navbar-enquire:focus-visible {
+  outline-color: var(--pine);
+}
+
+@media (max-width: 56rem) {
+  .navbar {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    padding: 1rem 5% .8rem;
+    row-gap: .8rem;
+    font-size: clamp(.875rem, 2.25vw, 1rem);
+  }
+
+  .navbar .brand-logo {
+    width: min(48%, 12.5rem);
+    margin: 0;
+  }
+
+  .navbar .navbar-enquire {
+    min-width: 7.5em;
+    min-height: 2.7em;
+    margin: 0;
+  }
+
+  .navbar-links {
+    order: 1;
+    flex-basis: 100%;
+    flex-wrap: wrap;
+    gap: .4rem .75rem;
+    padding-bottom: 0;
+  }
+}
+
+@media (max-width: 30rem) {
+  .navbar-upcoming {
+    width: 100%;
+    padding-block: .25rem;
+  }
+}
